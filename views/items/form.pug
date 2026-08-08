@@ -1,0 +1,53 @@
+extends ../layout
+
+block content
+  h1= heading
+  form.form(action=formAction, method="POST", novalidate)
+    if override
+      input(type="hidden", name="_method", value=override)
+
+    .field
+      label(for="title") Title *
+      input#title.input(type="text", name="title", value=(item.title || ''))
+      if errors.title
+        .field-error= errors.title
+
+    .field
+      label(for="type") Type *
+      select#type.input(name="type")
+        option(value="", disabled, selected=!item.type) -- choose --
+        each t in types
+          option(value=t, selected=(item.type === t))= t
+      if errors.type
+        .field-error= errors.type
+
+    .field
+      label(for="creator") Creator (author / director) *
+      input#creator.input(type="text", name="creator", value=(item.creator || ''))
+      if errors.creator
+        .field-error= errors.creator
+
+    .field
+      label(for="genre") Genre *
+      input#genre.input(type="text", name="genre", value=(item.genre || ''))
+      if errors.genre
+        .field-error= errors.genre
+
+    .field
+      label(for="rating") Rating (1–5) *
+      select#rating.input(name="rating")
+        option(value="", disabled, selected=!item.rating) -- choose --
+        each r in ratings
+          option(value=r, selected=(String(item.rating) === String(r)))= r
+      if errors.rating
+        .field-error= errors.rating
+
+    .field
+      label(for="review") Review (optional)
+      textarea#review.input(name="review", rows="4")= item.review || ''
+      if errors.review
+        .field-error= errors.review
+
+    .form-actions
+      button.btn.btn-primary(type="submit") Save
+      a.btn(href="/items") Cancel

@@ -1,0 +1,36 @@
+extends ../layout
+
+block content
+  .page-head
+    h1 Catalogue
+    span.count #{items.length} #{items.length === 1 ? 'entry' : 'entries'}
+
+  if !items.length
+    p.empty
+      | No entries yet.&nbsp;
+      a(href="/items/new") Add your first one.
+  else
+    table.table
+      thead
+        tr
+          th Title
+          th Type
+          th Creator
+          th Genre
+          th Rating
+          th.actions-col Actions
+      tbody
+        each item in items
+          tr
+            td
+              a.link(href=`/items/${item._id}`)= item.title
+            td
+              span.badge(class=(item.type === 'Movie' ? 'badge-movie' : 'badge-book'))= item.type
+            td= item.creator
+            td= item.genre
+            td.stars(title=`${item.rating}/5`)= '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating)
+            td.actions
+              a.btn.btn-sm(href=`/items/${item._id}/edit`) Edit
+              form.inline(action=`/items/${item._id}`, method="POST", onsubmit="return confirm('Delete this entry? This cannot be undone.');")
+                input(type="hidden", name="_method", value="DELETE")
+                button.btn.btn-sm.btn-danger(type="submit") Delete

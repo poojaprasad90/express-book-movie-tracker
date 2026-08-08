@@ -1,0 +1,24 @@
+extends ../layout
+
+block content
+  .card.detail
+    .detail-head
+      h1= item.title
+      span.badge(class=(item.type === 'Movie' ? 'badge-movie' : 'badge-book'))= item.type
+    dl.detail-list
+      dt Creator
+      dd= item.creator
+      dt Genre
+      dd= item.genre
+      dt Rating
+      dd
+        span.stars= '★'.repeat(item.rating) + '☆'.repeat(5 - item.rating)
+        |  #{item.rating}/5
+      dt Review
+      dd= (item.review && item.review.length) ? item.review : '—'
+    .detail-actions
+      a.btn(href="/items") ← Back
+      a.btn.btn-primary(href=`/items/${item._id}/edit`) Edit
+      form.inline(action=`/items/${item._id}`, method="POST", onsubmit="return confirm('Delete this entry? This cannot be undone.');")
+        input(type="hidden", name="_method", value="DELETE")
+        button.btn.btn-danger(type="submit") Delete

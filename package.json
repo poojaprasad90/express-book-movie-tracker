@@ -1,0 +1,28 @@
+{
+  "name": "book-movie-catalogue",
+  "version": "1.0.0",
+  "description": "CST8326 Assignment 2 - Full-stack Book & Movie Catalogue (Node.js, Express, MongoDB/Mongoose, Pug) with full CRUD.",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "seed": "node seed.js"
+  },
+  "keywords": ["express", "mongodb", "mongoose", "pug", "crud", "cst8326"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "connect-flash": "^0.1.1",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "express-session": "^1.18.0",
+    "express-validator": "^7.2.0",
+    "method-override": "^3.0.0",
+    "mongodb-memory-server": "^10.1.2",
+    "mongoose": "^8.6.0",
+    "pug": "^3.0.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}
