@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Environment / secrets
+.env
+
+# Logs
+npm-debug.log*
+*.log
+
+# mongodb-memory-server downloaded binaries / cache
+.cache/
+.mongodb-binaries/
+mongodb-binaries/
+
+# OS
+.DS_Store
+Thumbs.db
